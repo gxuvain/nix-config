@@ -10,6 +10,7 @@ in
       nixos.ai
       nixos.coding
       nixos.communication
+      nixos.file-manager
       nixos.music
       nixos.security
       nixos.nix
@@ -32,6 +33,7 @@ in
           hm.cli-tooling
           hm.coding
           hm.desktop-shell
+          hm.file-manager
           hm.security
           hm.terminal
           hm.theme
