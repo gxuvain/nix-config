@@ -32,7 +32,7 @@ in
             Unit = {
               Description = description;
               PartOf = [ config.wayland.systemd.target ];
-              After = [ config.wayland.systemd.target "waybar.service" ];
+              After = [ config.wayland.systemd.target ];
             };
             Service = {
               ExecStart = command;

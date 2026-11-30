@@ -30,6 +30,20 @@
       '';
       wpctl = "exec ${pkgs.wireplumber}/bin/wpctl";
 
+      i3statusWithClicks = pkgs.writeShellScript "i3status-with-clicks" ''
+        trap 'kill 0' EXIT
+        ${config.programs.i3status.package}/bin/i3status | {
+          read -r _header
+          echo '{"version":1,"click_events":true}'
+          exec cat
+        } &
+        while read -r event; do
+          case "$event" in
+            *'"volume"'*) setsid -f ghostty --class=floating.pulsemixer -e pulsemixer >/dev/null 2>&1 ;;
+          esac
+        done
+      '';
+
       azertyNumbers = [
         "ampersand" "eacute" "quotedbl" "apostrophe" "parenleft"
         "minus" "egrave" "underscore" "ccedilla" "agrave"
@@ -118,7 +132,46 @@
             };
           };
 
-          bars = [ ];
+          bars = [
+            {
+              position = "bottom";
+              statusCommand = "${i3statusWithClicks}";
+              fonts = {
+                names = [ "FantasqueSansM Nerd Font" ];
+                size = 11.0;
+              };
+              colors = {
+                background = "$crust";
+                statusline = "$text";
+                separator = "$surface2";
+                focusedWorkspace = {
+                  border = accent;
+                  background = accent;
+                  text = "$crust";
+                };
+                activeWorkspace = {
+                  border = "$surface1";
+                  background = "$surface1";
+                  text = "$text";
+                };
+                inactiveWorkspace = {
+                  border = "$mantle";
+                  background = "$mantle";
+                  text = "$subtext0";
+                };
+                urgentWorkspace = {
+                  border = "$red";
+                  background = "$red";
+                  text = "$crust";
+                };
+                bindingMode = {
+                  border = "$red";
+                  background = "$red";
+                  text = "$crust";
+                };
+              };
+            }
+          ];
 
           keybindings = lib.mkOptionDefault (workspaceBinds // {
             "${mod}+twosuperior" = "scratchpad show";
