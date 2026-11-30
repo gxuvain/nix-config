@@ -1,6 +1,7 @@
 { inputs, ... }:
 let
   font = "FantasqueSansM Nerd Font";
+  wallpaper = "the-harvest-robert-zund.jpg";
 in
 {
   flake.modules.darwin.theme = {
@@ -34,41 +35,55 @@ in
     programs.dconf.enable = true;
   };
 
-  flake.modules.homeManager.theme = { lib, pkgs, ... }: {
+  flake.modules.homeManager.theme = { config, lib, pkgs, ... }: {
     imports = [ inputs.catppuccin.homeModules.catppuccin ];
 
-    config = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
-      catppuccin = {
-        enable = true;
-        autoEnable = true;
-        flavor = "mocha";
-        delta.enable = false;
-      };
-
-      home.pointerCursor = {
-        enable = true;
-        name = "Bibata-Modern-Classic";
-        package = pkgs.bibata-cursors;
-        size = 24;
-        gtk.enable = true;
-        sway.enable = true;
-      };
-
-      gtk = {
-        enable = true;
-        colorScheme = "dark";
-        font = {
-          name = font;
-          size = 11;
+    config = lib.mkMerge [
+      (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+        xdg.dataFile."wallpapers" = {
+          source = ../../assets/wallpapers;
+          recursive = true;
         };
-      };
 
-      dconf.settings."org/gnome/desktop/interface" = {
-        color-scheme = "prefer-dark";
-        font-name = "${font} 11";
-        document-font-name = "${font} 11";
-        monospace-font-name = "${font} 11";
-      };
-    };
+        home.activation.setWallpaper = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+          run /usr/bin/osascript -e 'tell application "System Events" to tell every desktop to set picture to "${config.xdg.dataHome}/wallpapers/${wallpaper}"' \
+            || echo "warning: failed to set macOS wallpaper" >&2
+        '';
+      })
+
+      (lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+        catppuccin = {
+          enable = true;
+          autoEnable = true;
+          flavor = "mocha";
+          delta.enable = false;
+        };
+
+        home.pointerCursor = {
+          enable = true;
+          name = "Bibata-Modern-Classic";
+          package = pkgs.bibata-cursors;
+          size = 24;
+          gtk.enable = true;
+          sway.enable = true;
+        };
+
+        gtk = {
+          enable = true;
+          colorScheme = "dark";
+          font = {
+            name = font;
+            size = 11;
+          };
+        };
+
+        dconf.settings."org/gnome/desktop/interface" = {
+          color-scheme = "prefer-dark";
+          font-name = "${font} 11";
+          document-font-name = "${font} 11";
+          monospace-font-name = "${font} 11";
+        };
+      })
+    ];
   };
 }

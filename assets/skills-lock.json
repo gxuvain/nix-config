@@ -96,6 +96,16 @@
       "skillFolderHash": "362200ac2fb3c17b765049444e88de73767e6d08",
       "installedAt": "2026-11-18T18:40:55.793Z",
       "updatedAt": "2026-11-18T18:40:55.793Z"
+    },
+    "install-anti-slop": {
+      "source": "dmmulroy/anti-slop",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/dmmulroy/anti-slop.git",
+      "commit": "63dbb09f73438e550a6991dc6d778f979ffbf183",
+      "skillPath": "skills/install-anti-slop/SKILL.md",
+      "skillFolderHash": "7fdaa6312dac0ec3a6929933dc45d516bb4a7b71",
+      "installedAt": "2026-11-27T19:12:39.496Z",
+      "updatedAt": "2026-11-27T19:12:39.496Z"
     }
   },
   "dismissed": {
@@ -112,6 +122,7 @@
     "github-copilot",
     "kilo",
     "kimi-code-cli",
+    "opencode",
     "pi",
     "warp",
     "zed"

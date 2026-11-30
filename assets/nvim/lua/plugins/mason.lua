@@ -7,6 +7,7 @@ require("mason").setup()
 require("mason-tool-installer").setup({
   ensure_installed = {
     "lua-language-server",
+    "tsc",
     "typescript-language-server",
     "tailwindcss-language-server",
     "vue-language-server",

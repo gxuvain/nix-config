@@ -74,7 +74,7 @@
             xkb_numlock = "enabled";
           };
 
-          output."*".bg = "${../../assets/wallpapers/wallpaper.png} fill";
+          output."*".bg = "${../../assets/wallpapers/the-harvest-robert-zund.jpg} fill";
           output."ASUSTek COMPUTER INC XG27AQWMG TCLMTF070804" = {
             mode = "2560x1440@279.961Hz";
             position = "0 0";

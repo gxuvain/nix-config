@@ -19,13 +19,46 @@ local vue_plugin = {
   configNamespace = "typescript",
 }
 
+local function is_vue_project(bufnr)
+  local pkg = vim.fs.find("package.json", {
+    upward = true,
+    path = vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr)),
+  })[1]
+  if not pkg then
+    return false
+  end
+  local ok, data = pcall(vim.json.decode, table.concat(vim.fn.readfile(pkg), "\n"))
+  if not ok or type(data) ~= "table" then
+    return false
+  end
+  for _, field in ipairs({ "dependencies", "devDependencies", "peerDependencies" }) do
+    if type(data[field]) == "table" and (data[field].vue or data[field].nuxt) then
+      return true
+    end
+  end
+  return false
+end
+
+local ts_ls_root_dir = vim.lsp.config.ts_ls.root_dir
 vim.lsp.config("ts_ls", {
   init_options = {
     plugins = { vue_plugin },
   },
   filetypes = { "typescript", "javascript", "javascriptreact", "typescriptreact", "vue" },
-  root_markers = { "package.json" },
-  single_file_support = false,
+  root_dir = function(bufnr, on_dir)
+    if is_vue_project(bufnr) then
+      ts_ls_root_dir(bufnr, on_dir)
+    end
+  end,
+})
+
+local tsc_root_dir = vim.lsp.config.tsc.root_dir
+vim.lsp.config("tsc", {
+  root_dir = function(bufnr, on_dir)
+    if not is_vue_project(bufnr) then
+      tsc_root_dir(bufnr, on_dir)
+    end
+  end,
 })
 
 vim.lsp.config("tailwindcss", {
@@ -69,6 +102,7 @@ vim.lsp.config("pyright", {
 
 vim.lsp.enable({
   "lua_ls",
+  "tsc",
   "ts_ls",
   "tailwindcss",
   "vue_ls",
