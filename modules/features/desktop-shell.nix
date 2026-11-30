@@ -1,145 +1,169 @@
-{ inputs, ... }:
 {
-  flake.modules.homeManager.desktop-shell = { lib, pkgs, ... }: {
-    imports = [ inputs.dms.homeModules.dank-material-shell ];
+  flake.modules.homeManager.desktop-shell = { config, lib, pkgs, ... }:
+    let
+      swaylock = lib.getExe config.programs.swaylock.package;
+      tui = class: cmd: "ghostty --class=floating.${class} -e ${cmd}";
+    in
+    lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
 
-    config = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
-      programs.dank-material-shell = {
+      programs.waybar = {
         enable = true;
-        systemd = {
-          enable = true;
-          restartIfChanged = true;
+        systemd.enable = true;
+
+        settings.main = {
+          layer = "top";
+          position = "bottom";
+          height = 20;
+          spacing = 0;
+
+          modules-left = [ "sway/workspaces" "sway/mode" ];
+          modules-right = [ "network" "disk" "cpu" "memory" "pulseaudio" "clock" "tray" ];
+
+          "sway/workspaces".disable-scroll = true;
+
+          network = {
+            format-ethernet = "E: {ipaddr}";
+            format-linked = "E: no IP";
+            format-disconnected = "E: down";
+            tooltip = false;
+          };
+          disk = {
+            path = "/";
+            format = "{free}";
+            tooltip = false;
+          };
+          cpu = {
+            format = "{load}";
+            tooltip = false;
+          };
+          memory = {
+            format = "{used:0.1f} GiB | {avail:0.1f} GiB";
+            tooltip = false;
+          };
+          pulseaudio = {
+            format = "♪: {volume}%";
+            format-muted = "♪: muted";
+            on-click = tui "pulsemixer" "pulsemixer";
+            tooltip = false;
+          };
+          clock = {
+            format = "{:%Y-%m-%d %H:%M:%S}";
+            interval = 1;
+            tooltip = false;
+          };
+          tray = {
+            icon-size = 14;
+            spacing = 4;
+          };
         };
 
+        style = ''
+          * {
+            font-family: "FantasqueSansM Nerd Font";
+            font-size: 11pt;
+            min-height: 0;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            text-shadow: none;
+          }
+
+          window#waybar {
+            background: @crust;
+            color: @text;
+          }
+
+          #workspaces button,
+          #mode {
+            padding: 0 5px;
+            margin: 1px 2px 1px 0;
+            border: 1px solid @mantle;
+            background: @mantle;
+            color: @subtext0;
+          }
+
+          #workspaces button:hover {
+            background: @mantle;
+          }
+
+          #workspaces button.visible {
+            border-color: @surface1;
+            background: @surface1;
+            color: @text;
+          }
+
+          #workspaces button.focused {
+            border-color: @accent;
+            background: @accent;
+            color: @crust;
+          }
+
+          #workspaces button.urgent,
+          #mode {
+            border-color: @red;
+            background: @red;
+            color: @crust;
+          }
+
+          /* i3bar separators between status blocks */
+          #network, #disk, #cpu, #memory, #pulseaudio, #clock {
+            padding: 0 6px;
+            margin: 3px 0;
+            border-right: 1px solid @surface2;
+          }
+
+          #clock { border-right: none; }
+          #tray { padding: 0 4px; }
+
+          /* i3status good / degraded / bad */
+          #network { color: @green; }
+          #network.disconnected, #network.linked { color: @red; }
+          #pulseaudio.muted { color: @yellow; }
+        '';
+      };
+
+      services.mako = {
+        enable = true;
         settings = {
-          fontFamily = "FantasqueSansM Nerd Font";
-          monoFontFamily = "FantasqueSansM Nerd Font";
-
-          barConfigs = [
-            {
-              attachToScreenEdge = false;
-              autoHide = false;
-              autoHideDelay = 250;
-              autoHideStrict = false;
-              barInsetPadding = -1;
-              barLengthMode = "full";
-              barLengthPadding = 0;
-              barLengthPercent = 80;
-              batteryColorMode = "theme";
-              borderColor = "surfaceText";
-              borderEnabled = false;
-              borderOpacity = 1;
-              borderThickness = 1;
-              bottomGap = 0;
-              centerWidgets = [
-                "music"
-                "clock"
-                "weather"
-              ];
-              clickActionFollowMouse = false;
-              clickThrough = false;
-              dot = false;
-              enabled = true;
-              followInterfaceStyle = true;
-              fontScale = 1;
-              gothCornerRadiusOverride = false;
-              gothCornerRadiusValue = 12;
-              gothCornersEnabled = false;
-              hideOnFullscreen = false;
-              hoverPopoutDelay = 150;
-              hoverPopouts = false;
-              iconScale = 1;
-              id = "default";
-              innerPadding = 2;
-              leftWidgets = [
-                "launcherButton"
-                "workspaceSwitcher"
-                "focusedWindow"
-              ];
-              maximizeDetection = true;
-              maximizeWidgetIcons = false;
-              maximizeWidgetText = false;
-              middleClickAction = "none";
-              name = "Main Bar";
-              noBackground = false;
-              openOnOverview = false;
-              popupGapsAuto = true;
-              popupGapsManual = 4;
-              position = 0;
-              rightClickAction = "none";
-              rightWidgets = [
-                "systemTray"
-                "clipboard"
-                "cpuUsage"
-                "memUsage"
-                "notificationButton"
-                "battery"
-                "controlCenterButton"
-              ];
-              screenPreferences = [ "all" ];
-              scrollEnabled = true;
-              scrollXBehavior = "focusWindow";
-              scrollYBehavior = "workspace";
-              shadowColorMode = "default";
-              shadowCustomColor = "#000000";
-              shadowDirection = "top";
-              shadowDirectionMode = "inherit";
-              shadowIntensity = 0;
-              shadowOpacity = 60;
-              showOnLastDisplay = true;
-              showOnWindowsOpen = false;
-              spacing = 4;
-              squareCorners = false;
-              surfaceColor = "default";
-              surfaceCustomColor = "#6750A4";
-              transparency = 1;
-              useOverlayLayer = false;
-              visible = true;
-              widgetFollowInterfaceStyle = true;
-              widgetOutlineColor = "primary";
-              widgetOutlineEnabled = false;
-              widgetOutlineOpacity = 1;
-              widgetOutlineThickness = 1;
-              widgetPadding = 8;
-              widgetStyle = "pills";
-              widgetTransparency = 1;
-            }
-          ];
-          builtInPluginSettings = {
-            dms_clipboard_search = {
-              trigger = "cb";
-            };
-            dms_power = {
-              trigger = "pw";
-            };
-            dms_qr_generator = {
-              trigger = "qrg";
-            };
-            dms_settings_search = {
-              trigger = "?";
-            };
-          };
-          configVersion = 42;
-          connectedFrameBarStyleBackups = {
-            default = {
-              attachToScreenEdge = false;
-              borderEnabled = false;
-              gothCornersEnabled = false;
-              shadowIntensity = 0;
-              squareCorners = false;
-            };
-          };
-          currentThemeCategory = "dynamic";
-          currentThemeName = "dynamic";
-          density = "comfortable";
-          dmsWindowsFloatingSeeded = [ "niri" ];
-          frameEnabled = true;
-          matugenSpec = "2021";
-
-          weatherEnabled = true;
-          useAutoLocation = true;
+          font = "FantasqueSansM Nerd Font 11";
+          border-size = 2;
+          border-radius = 0;
+          default-timeout = 5000;
         };
       };
+
+      programs.swaylock = {
+        enable = true;
+        package = pkgs.swaylock-effects;
+        settings = {
+          screenshots = true;
+          effect-blur = "7x5";
+          clock = true;
+          indicator = true;
+          show-failed-attempts = true;
+        };
+      };
+
+      services.swayidle = {
+        enable = true;
+        timeouts = [
+          { timeout = 600; command = "${swaylock} -f"; }
+          {
+            timeout = 900;
+            command = "${pkgs.sway}/bin/swaymsg 'output * power off'";
+            resumeCommand = "${pkgs.sway}/bin/swaymsg 'output * power on'";
+          }
+        ];
+        events.before-sleep = "${swaylock} -f";
+      };
+
+      services.cliphist.enable = true;
+
+      services.polkit-gnome.enable = true;
+      systemd.user.services.polkit-gnome = {
+        Unit.After = lib.mkForce [ config.wayland.systemd.target ];
+        Unit.PartOf = lib.mkForce [ config.wayland.systemd.target ];
+        Install.WantedBy = lib.mkForce [ config.wayland.systemd.target ];
+      };
     };
-  };
 }

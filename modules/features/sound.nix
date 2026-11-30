@@ -9,11 +9,6 @@
       pulse.enable = true;
     };
 
-    environment.systemPackages = [ pkgs.pwvucontrol ];
+    environment.systemPackages = [ pkgs.pulsemixer ];
   };
-
-  flake.modules.homeManager.sound = { lib, pkgs, ... }:
-    lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
-      services.easyeffects.enable = true;
-    };
 }

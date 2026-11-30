@@ -4,7 +4,7 @@
     homebrew.casks = [ "ghostty" ];
   };
 
-  flake.modules.homeManager.terminal = { config, pkgs, ... }: {
+  flake.modules.homeManager.terminal = { config, lib, pkgs, ... }: {
     home.packages = [
       inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
@@ -17,10 +17,11 @@
       enable = true;
       package = if pkgs.stdenv.hostPlatform.isLinux then pkgs.ghostty else null;
       settings = {
-        theme = "Catppuccin Mocha";
         font-family = "FantasqueSansM Nerd Font";
         font-thicken = true;
         font-size = 17;
+      } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+        theme = "Catppuccin Mocha";
       };
 
     };

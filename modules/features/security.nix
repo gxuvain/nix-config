@@ -8,18 +8,15 @@ in
     homebrew.casks = [ "1password" "tailscale-app" ];
   };
 
-  flake.modules.nixos.security = { pkgs, ... }: {
+  flake.modules.nixos.security = {
     programs._1password.enable = true;
     programs._1password-gui = {
       enable = true;
       polkitPolicyOwners = [ username ];
     };
-
-    services.tailscale.enable = true;
-    environment.systemPackages = [ pkgs.trayscale ];
   };
 
-  flake.modules.homeManager.security = { lib, pkgs, ... }:
+  flake.modules.homeManager.security = { config, lib, pkgs, ... }:
     lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       programs.ssh = {
         enable = true;
@@ -34,20 +31,19 @@ in
           trayApp = description: command: {
             Unit = {
               Description = description;
-              PartOf = [ "graphical-session.target" ];
-              After = [ "graphical-session.target" "dms.service" ];
+              PartOf = [ config.wayland.systemd.target ];
+              After = [ config.wayland.systemd.target "waybar.service" ];
             };
             Service = {
               ExecStart = command;
               Restart = "on-failure";
               RestartSec = 2;
             };
-            Install.WantedBy = [ "graphical-session.target" ];
+            Install.WantedBy = [ config.wayland.systemd.target ];
           };
         in
         {
           _1password = trayApp "1Password" "/run/current-system/sw/bin/1password --silent";
-          trayscale = trayApp "Trayscale" "${lib.getExe pkgs.trayscale} --hide-window";
         };
     };
 }

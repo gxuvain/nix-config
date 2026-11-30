@@ -19,7 +19,7 @@ in
       builtins.toJSON {
         rules = [
           {
-            pattern = { feature = "procname"; matches = "niri"; };
+            pattern = { feature = "procname"; matches = "sway"; };
             profile = "Limit Free Buffer Pool On Wayland Compositors";
           }
         ];
@@ -38,26 +38,8 @@ in
       maxGenerations = 10;
       panicOnChecksumMismatch = false;
 
-      style = {
-        wallpapers = [ ];
-        backdrop = "1e1e2e";
-
-        interface = {
-          branding = "NixOS Bootloader";
-          brandingColor = "cba6f7";
-          helpColor = "cba6f7";
-          helpColorBright = "cba6f7";
-        };
-
-        graphicalTerminal = {
-          background = "1e1e2e";
-          brightBackground = "313244";
-          foreground = "cdd6f4";
-          brightForeground = "cdd6f4";
-          palette = "11111b;f38ba8;a6e3a1;f9e2af;89b4fa;f5c2e7;94e2d5;bac2de";
-          brightPalette = "45475a;f38ba8;a6e3a1;f9e2af;89b4fa;f5c2e7;94e2d5;cdd6f4";
-        };
-      };
+      # Colours come from the Catppuccin limine port.
+      style.interface.branding = "NixOS Bootloader";
 
       extraEntries = ''
         /Windows
@@ -69,7 +51,9 @@ in
     time.hardwareClockInLocalTime = true;
 
     networking.hostName = "nixstation";
-    networking.networkmanager.enable = true;
+    # Wired only: plain DHCP on the ethernet NIC.
+    networking.useDHCP = false;
+    networking.interfaces.enp6s0.useDHCP = true;
 
     time.timeZone = "Europe/Paris";
     i18n.defaultLocale = "en_US.UTF-8";
@@ -96,7 +80,7 @@ in
     users.users.${username} = {
       isNormalUser = true;
       description = "Gauvain Palanga";
-      extraGroups = [ "wheel" "networkmanager" ];
+      extraGroups = [ "wheel" ];
       shell = pkgs.zsh;
       openssh.authorizedKeys.keys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIKMUBSk7di22dPU7Jv6Kh3wBS6KhWZR5olZ9aYOkTeh"

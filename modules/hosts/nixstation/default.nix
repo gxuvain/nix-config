@@ -10,7 +10,6 @@ in
       nixos.ai
       nixos.coding
       nixos.communication
-      nixos.gnome-apps
       nixos.music
       nixos.security
       nixos.nix
@@ -34,9 +33,9 @@ in
           hm.coding
           hm.desktop-shell
           hm.security
-          hm.sound
-          hm.theme
           hm.terminal
+          hm.theme
+          hm.viewers
           hm.window-manager
         ];
       }

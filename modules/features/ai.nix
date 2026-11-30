@@ -12,8 +12,6 @@
       inherit (config.lib.file) mkOutOfStoreSymlink;
     in
     {
-      # claude-code from sadjow/claude-code-nix (tracks releases hourly).
-      # Update with: nix flake update claude-code
       home.packages = with pkgs; [
         inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.claude-code
         pi-coding-agent
