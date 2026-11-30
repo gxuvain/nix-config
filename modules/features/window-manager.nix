@@ -178,6 +178,7 @@
             "${mod}+Shift+twosuperior" = "move scratchpad";
 
             "${mod}+space" = "exec fuzzel";
+            "${mod}+q" = "kill";
 
             "${mod}+c" = "exec sh -c 'cliphist list | fuzzel --dmenu | cliphist decode | wl-copy'";
             "${mod}+Alt+l" = "exec swaylock -f";
