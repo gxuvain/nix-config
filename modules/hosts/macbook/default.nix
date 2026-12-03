@@ -34,7 +34,6 @@ in
           hm.gxuvain
           hm.cli-tooling
           hm.coding
-          hm.music
           hm.terminal
           hm.theme
         ];

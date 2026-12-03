@@ -14,6 +14,11 @@
       extraPackages = [ ];
     };
 
+    xdg.portal.wlr.settings.screencast = {
+      chooser_type = "simple";
+      chooser_cmd = "${pkgs.slurp}/bin/slurp -f %o -or";
+    };
+
     services.displayManager.ly.enable = true;
 
     security.polkit.enable = true;
