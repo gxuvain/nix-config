@@ -15,7 +15,7 @@
 
   flake.modules.homeManager.file-manager = { lib, pkgs, ... }:
     lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
-      wayland.windowManager.sway.config.keybindings = lib.mkOptionDefault { "Mod4+e" = "exec thunar"; };
+      wayland.windowManager.sway.config.keybindings = lib.mkOptionDefault { "Mod4+n" = "exec thunar"; };
 
       xdg.mimeApps.defaultApplications."inode/directory" = [ "thunar.desktop" ];
     };

@@ -30,6 +30,7 @@ in
           hm.browser
           hm.gxuvain
           hm.launcher
+          hm.music
           hm.cli-tooling
           hm.coding
           hm.desktop-shell

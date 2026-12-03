@@ -14,6 +14,13 @@ in
       enable = true;
       polkitPolicyOwners = [ username ];
     };
+
+    environment.etc."1password/custom_allowed_browsers" = {
+      text = ''
+        helium
+      '';
+      mode = "0755";
+    };
   };
 
   flake.modules.homeManager.security = { config, lib, pkgs, ... }:
@@ -25,6 +32,15 @@ in
       };
 
       home.sessionVariables.SSH_AUTH_SOCK = "$HOME/.1password/agent.sock";
+
+      xdg.configFile."net.imput.helium/NativeMessagingHosts/com.1password.1password.json".text =
+        builtins.toJSON {
+          name = "com.1password.1password";
+          description = "1Password BrowserSupport";
+          path = "/run/wrappers/bin/1Password-BrowserSupport";
+          type = "stdio";
+          allowed_origins = [ "chrome-extension://aeblfdkhhhdcdjpifhhbdiojplfjncoa/" ];
+        };
 
       systemd.user.services =
         let
