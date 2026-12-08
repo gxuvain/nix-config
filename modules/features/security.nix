@@ -28,7 +28,7 @@ in
       programs.ssh = {
         enable = true;
         enableDefaultConfig = false;
-        matchBlocks."*".identityAgent = "~/.1password/agent.sock";
+        settings."*".IdentityAgent = "~/.1password/agent.sock";
       };
 
       home.sessionVariables.SSH_AUTH_SOCK = "$HOME/.1password/agent.sock";
@@ -42,24 +42,18 @@ in
           allowed_origins = [ "chrome-extension://aeblfdkhhhdcdjpifhhbdiojplfjncoa/" ];
         };
 
-      systemd.user.services =
-        let
-          trayApp = description: command: {
-            Unit = {
-              Description = description;
-              PartOf = [ config.wayland.systemd.target ];
-              After = [ config.wayland.systemd.target ];
-            };
-            Service = {
-              ExecStart = command;
-              Restart = "on-failure";
-              RestartSec = 2;
-            };
-            Install.WantedBy = [ config.wayland.systemd.target ];
-          };
-        in
-        {
-          _1password = trayApp "1Password" "/run/current-system/sw/bin/1password --silent";
+      systemd.user.services._1password = {
+        Unit = {
+          Description = "1Password";
+          PartOf = [ config.wayland.systemd.target ];
+          After = [ config.wayland.systemd.target ];
         };
+        Service = {
+          ExecStart = "/run/current-system/sw/bin/1password --silent";
+          Restart = "on-failure";
+          RestartSec = 2;
+        };
+        Install.WantedBy = [ config.wayland.systemd.target ];
+      };
     };
 }

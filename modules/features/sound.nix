@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.sound = { pkgs, ... }: {
+  flake.modules.nixos.sound = {
     security.rtkit.enable = true;
 
     services.pipewire = {
@@ -8,7 +8,5 @@
       alsa.support32Bit = true;
       pulse.enable = true;
     };
-
-    environment.systemPackages = [ pkgs.pulsemixer ];
   };
 }

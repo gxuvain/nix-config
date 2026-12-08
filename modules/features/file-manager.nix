@@ -1,22 +1,12 @@
+{ inputs, ... }:
 {
-  flake.modules.nixos.file-manager = { pkgs, ... }: {
-    programs.thunar = {
-      enable = true;
-      plugins = with pkgs; [
-        thunar-archive-plugin
-        thunar-volman
-      ];
+  flake.modules.nixos.file-manager = { lib, pkgs, ... }: {
+    xdg.portal = {
+      extraPortals = [ inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+      config.niri."org.freedesktop.impl.portal.FileChooser" = lib.mkForce [ "luciole" "gtk" ];
     };
-    programs.xfconf.enable = true;
+    programs.niri.useNautilus = false;
 
     services.gvfs.enable = true;
-    services.tumbler.enable = true;
   };
-
-  flake.modules.homeManager.file-manager = { lib, pkgs, ... }:
-    lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
-      wayland.windowManager.sway.config.keybindings = lib.mkOptionDefault { "Mod4+n" = "exec thunar"; };
-
-      xdg.mimeApps.defaultApplications."inode/directory" = [ "thunar.desktop" ];
-    };
 }

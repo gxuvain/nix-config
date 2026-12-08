@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   flake.modules.darwin.ai = {
-    homebrew.casks = [ "anomalyco/tap/hex" "claude" ];
+    homebrew.casks = [ "claude" ];
   };
 
   flake.modules.nixos.ai = { };

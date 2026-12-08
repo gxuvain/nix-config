@@ -17,10 +17,6 @@
       url = "github:homebrew/homebrew-cask";
       flake = false;
     };
-    homebrew-anomalyco-tap = {
-      url = "github:anomalyco/homebrew-tap";
-      flake = false;
-    };
 
     home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
@@ -34,8 +30,8 @@
     herdr.url = "github:herdrdev/herdr";
     herdr.inputs.nixpkgs.follows = "nixpkgs";
 
-    catppuccin.url = "github:catppuccin/nix";
-    catppuccin.inputs.nixpkgs.follows = "nixpkgs";
+    luciole.url = "github:noctalia-dev/luciole";
+    luciole.inputs.nixpkgs.follows = "nixpkgs";
 
     claude-code.url = "github:sadjow/claude-code-nix";
     claude-code.inputs.nixpkgs.follows = "nixpkgs";

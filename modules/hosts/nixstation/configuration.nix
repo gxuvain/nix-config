@@ -19,7 +19,7 @@ in
       builtins.toJSON {
         rules = [
           {
-            pattern = { feature = "procname"; matches = "sway"; };
+            pattern = { feature = "procname"; matches = "niri"; };
             profile = "Limit Free Buffer Pool On Wayland Compositors";
           }
         ];
@@ -38,7 +38,6 @@ in
       maxGenerations = 10;
       panicOnChecksumMismatch = false;
 
-      # Colours come from the Catppuccin limine port.
       style.interface.branding = "NixOS Bootloader";
 
       extraEntries = ''
@@ -51,7 +50,6 @@ in
     time.hardwareClockInLocalTime = true;
 
     networking.hostName = "nixstation";
-    # Wired only: plain DHCP on the ethernet NIC.
     networking.useDHCP = false;
     networking.interfaces.enp6s0.useDHCP = true;
 

@@ -14,16 +14,28 @@ in
     programs.nix-ld.enable = true;
   };
 
-  flake.modules.homeManager.coding = { config, lib, pkgs, ... }: {
+  flake.modules.homeManager.coding = { config, pkgs, ... }: {
     home.packages = with pkgs; [
       devenv
       gh
       just
       neovim-unwrapped
-      qemu
       tree-sitter
       wrangler
+      bun
+      nodejs
+      pnpm
+      python3
+      uv
+      rustup
     ];
+
+    programs.opam.enable = true;
+
+    programs.direnv = {
+      enable = true;
+      nix-direnv.enable = true;
+    };
 
     programs.git = {
       enable = true;
@@ -83,23 +95,5 @@ in
     xdg.configFile."nvim".source = config.lib.file.mkOutOfStoreSymlink (
       "${config.home.homeDirectory}/Dev/nix-config/assets/nvim"
     );
-
-    programs.zsh.initContent = lib.mkOrder 1100 ''
-      eval "$(opam env)"
-    '';
-
-    programs.mise = {
-      enable = true;
-      globalConfig.settings.all_compile = false;
-      globalConfig.tools = {
-        bun = "latest";
-        node = "latest";
-        opam = "latest";
-        python = "latest";
-        pnpm = "latest";
-        rust = "latest";
-        uv = "latest";
-      };
-    };
   };
 }

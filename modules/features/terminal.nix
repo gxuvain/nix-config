@@ -20,10 +20,8 @@
         font-family = "FantasqueSansM Nerd Font";
         font-thicken = true;
         font-size = 17;
-      } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
         theme = "Catppuccin Mocha";
       };
-
     };
 
     programs.zsh = {

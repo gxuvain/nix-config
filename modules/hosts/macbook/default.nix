@@ -35,7 +35,6 @@ in
           hm.cli-tooling
           hm.coding
           hm.terminal
-          hm.theme
         ];
       }
     ];

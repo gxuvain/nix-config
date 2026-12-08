@@ -8,8 +8,10 @@ in
   flake.nixosConfigurations.nixstation = inputs.nixpkgs.lib.nixosSystem {
     modules = [
       nixos.ai
+      nixos.browser
       nixos.coding
       nixos.communication
+      nixos.desktop-shell
       nixos.file-manager
       nixos.music
       nixos.security
@@ -27,17 +29,13 @@ in
         home-manager.backupFileExtension = "before-nix";
         home-manager.users.${username}.imports = [
           hm.ai
-          hm.browser
           hm.gxuvain
-          hm.launcher
           hm.cli-tooling
           hm.coding
           hm.desktop-shell
-          hm.file-manager
           hm.security
           hm.terminal
           hm.theme
-          hm.viewers
           hm.window-manager
         ];
       }
