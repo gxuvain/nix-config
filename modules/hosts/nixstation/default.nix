@@ -35,6 +35,7 @@ in
           hm.coding
           hm.desktop-shell
           hm.security
+          hm.sound
           hm.terminal
           hm.theme
           hm.window-manager
