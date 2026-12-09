@@ -13,6 +13,7 @@ in
       nixos.communication
       nixos.desktop-shell
       nixos.file-manager
+      nixos.gaming
       nixos.music
       nixos.security
       nixos.nix
