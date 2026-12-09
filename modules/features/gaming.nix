@@ -9,6 +9,8 @@
 
     programs.gamemode.enable = true;
 
+    environment.systemPackages = [ pkgs.prismlauncher ];
+
     hardware.graphics.enable32Bit = true;
   };
 }
