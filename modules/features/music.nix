@@ -4,20 +4,12 @@
     homebrew.casks = [ "spotify" ];
   };
 
-  flake.modules.nixos.music = { pkgs, ... }:
-    let
-      spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
-    in
-    {
-      imports = [ inputs.spicetify-nix.nixosModules.spicetify ];
+  flake.modules.nixos.music = {
+    imports = [ inputs.spicetify-nix.nixosModules.spicetify ];
 
-      programs.spicetify = {
-        enable = true;
-        theme = spicePkgs.themes.catppuccin;
-        colorScheme = "mocha";
-      };
+    programs.spicetify.enable = true;
 
-      networking.firewall.allowedTCPPorts = [ 57621 ];
-      networking.firewall.allowedUDPPorts = [ 5353 ];
-    };
+    networking.firewall.allowedTCPPorts = [ 57621 ];
+    networking.firewall.allowedUDPPorts = [ 5353 ];
+  };
 }

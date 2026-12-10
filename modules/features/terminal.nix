@@ -17,10 +17,10 @@
       enable = true;
       package = if pkgs.stdenv.hostPlatform.isLinux then pkgs.ghostty else null;
       settings = {
-        font-family = "FantasqueSansM Nerd Font";
+        font-family = lib.mkDefault "FantasqueSansM Nerd Font";
+        font-size = lib.mkDefault 17;
+        theme = lib.mkDefault "Catppuccin Mocha";
         font-thicken = true;
-        font-size = 17;
-        theme = "Catppuccin Mocha";
       };
     };
 
