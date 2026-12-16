@@ -30,8 +30,6 @@ in
       rustup
     ];
 
-    programs.opam.enable = true;
-
     programs.direnv = {
       enable = true;
       nix-direnv.enable = true;

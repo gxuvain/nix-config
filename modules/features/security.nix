@@ -23,7 +23,7 @@ in
     };
   };
 
-  flake.modules.homeManager.security = { config, lib, pkgs, ... }:
+  flake.modules.homeManager.security = { lib, pkgs, ... }:
     lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       programs.ssh = {
         enable = true;
@@ -42,18 +42,8 @@ in
           allowed_origins = [ "chrome-extension://aeblfdkhhhdcdjpifhhbdiojplfjncoa/" ];
         };
 
-      systemd.user.services._1password = {
-        Unit = {
-          Description = "1Password";
-          PartOf = [ config.wayland.systemd.target ];
-          After = [ config.wayland.systemd.target ];
-        };
-        Service = {
-          ExecStart = "/run/current-system/sw/bin/1password --silent";
-          Restart = "on-failure";
-          RestartSec = 2;
-        };
-        Install.WantedBy = [ config.wayland.systemd.target ];
-      };
+      xdg.configFile."niri/config.kdl".text = lib.mkAfter ''
+        spawn-at-startup "1password" "--silent"
+      '';
     };
 }
