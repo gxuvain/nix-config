@@ -34,7 +34,6 @@ in
           hm.cli-tooling
           hm.coding
           hm.desktop-shell
-          hm.gaming
           hm.security
           hm.sound
           hm.terminal
